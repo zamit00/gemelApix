@@ -257,7 +257,7 @@
     /* KPI */
     const kpis = el('div', { class: 'mi-kpis' }, [
       kpiTile('סך הצבירה היום', ils.format(total), `${products.length} סוגי מוצרים`, 'primary'),
-      projectedTotal > 0 ? kpiTile('צבירה צפויה בגיל פרישה', ils.format(projectedTotal), 'לפי דיווח הגופים המנהלים') : null,
+      projectedTotal > 0 ? kpiTile('צבירה צפויה בגיל פרישה - מוצרי קצבה', ils.format(projectedTotal), 'לפי דיווח הגופים המנהלים') : null,
       pensionTotal > 0 ? kpiTile('קצבה חודשית צפויה', ils.format(pensionTotal), 'פנסיה וביטוח מנהלים') : null,
       data.accountsCount ? kpiTile('חשבונות פעילים עם יתרה', String(data.accountsCount), null) : null,
     ]);
