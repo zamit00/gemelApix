@@ -268,7 +268,8 @@ const tablerekX = () => hideEmptyTables('klalikochX');
 /** מחפש פריט לפי שם מסלול בכל מאגרי הנתונים */
 function findDataByName(name) {
     const trimmed = name.trim();
-    for (const ds of [datanetunimKlaliXM, datanetunimKlaliXB, datanetunimKlaliXP]) {
+    const sources = typeof datanetunimKlaliXM === 'undefined' ? [] : [datanetunimKlaliXM, datanetunimKlaliXB, datanetunimKlaliXP];
+    for (const ds of sources) {
         const found = ds?.filter(item => item.shemkupa.trim() === trimmed) ?? [];
         if (found.length) return found;
     }
@@ -283,6 +284,8 @@ async function bringinfo(x) {
 // bringinfoX נמצא ב-PensiaScript.js ומשתמש ב-_openDetailView ישירות
 
 async function _openDetailView(x) {
+    // עמודים בלי תצוגת פרטי מסלול (kupaInfoScript.js + #kupaInfo) — אין מה לפתוח
+    if (typeof bring !== 'function' || !document.getElementById('kupaInfo')) return;
     ['hidefooter', 'hideAllimages', 'hideMaBaatar', 'hideMabaatarSpecific'].forEach(fn => {
         if (typeof window[fn] === 'function') window[fn]();
     });

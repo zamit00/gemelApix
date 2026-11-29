@@ -932,7 +932,7 @@
           const sex = d.getElementById('sex').value;
           const status = d.getElementById('status').value;
           let le = Number(d.getElementById('le').value||87);
-          const ageNow = 2025 - yob;
+          const ageNow = new Date().getFullYear() - yob;
           // התאמת LE ברירת מחדל לפי מין אם לא שונה ידנית
           if(sex==='female' && !d.getElementById('le').dataset.touched){ le = 89; d.getElementById('le').value=89; }
 
@@ -1239,7 +1239,7 @@
           const sex = d.getElementById('sex').value;
           const status = d.getElementById('status').value;
           let le = Number(d.getElementById('le').value||87);
-          const ageNow = 2025 - yob;
+          const ageNow = new Date().getFullYear() - yob;
           // התאמת LE ברירת מחדל לפי מין אם לא שונה ידנית
           if(sex==='female' && !d.getElementById('le').dataset.touched){ le = 89; d.getElementById('le').value=89; }
 

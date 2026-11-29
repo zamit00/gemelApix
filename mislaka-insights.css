@@ -1,0 +1,165 @@
+/* לוח התובנות של תוצאות המסלקה + הודעות עיבוד. Mobile-first. */
+:root {
+  --mi-surface: #ffffff;
+  --mi-surface-alt: #f8fafc;
+  --mi-border: #e5e7eb;
+  --mi-text: #1f2937;
+  --mi-text-muted: #6b7280;
+  --mi-accent: #257de0;
+  --mi-accent-soft: rgba(37, 125, 224, 0.08);
+  --mi-warning-bg: #fff8e6;
+  --mi-warning-border: #f2a600;
+  --mi-warning-text: #7a4f00;
+  --mi-radius: 16px;
+  --mi-space-1: 4px;
+  --mi-space-2: 8px;
+  --mi-space-3: 16px;
+  --mi-space-4: 24px;
+  --mi-space-5: 32px;
+  --mi-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 16px rgba(16, 24, 40, 0.06);
+  --mi-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.mislaka-insights {
+  direction: rtl;
+  font-family: var(--mi-font);
+  color: var(--mi-text);
+  margin-block: var(--mi-space-4);
+}
+
+/* ---- KPI ---- */
+.mi-kpis {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--mi-space-3);
+  margin-block-end: var(--mi-space-4);
+}
+.mi-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mi-space-1);
+  padding: var(--mi-space-3) var(--mi-space-4);
+  background: var(--mi-surface);
+  border: 1px solid var(--mi-border);
+  border-radius: var(--mi-radius);
+  box-shadow: var(--mi-shadow);
+  text-align: start;
+  min-width: 0;
+}
+.mi-kpi--primary { border-inline-start: 4px solid var(--mi-accent); }
+.mi-kpi__label { font-size: 0.875rem; color: var(--mi-text-muted); }
+.mi-kpi__value {
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.mi-kpi__note { font-size: 0.8rem; color: var(--mi-text-muted); }
+
+/* ---- כרטיסי גרפים ---- */
+.mi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--mi-space-4);
+}
+.mi-card {
+  background: var(--mi-surface);
+  border: 1px solid var(--mi-border);
+  border-radius: var(--mi-radius);
+  box-shadow: var(--mi-shadow);
+  padding: var(--mi-space-3);
+  min-width: 0;
+}
+.mi-card__header { margin-block-end: var(--mi-space-3); text-align: start; }
+.mi-card__title { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--mi-text); border: 0; padding: 0; }
+.mi-card__subtitle { margin: var(--mi-space-1) 0 0; font-size: 0.85rem; color: var(--mi-text-muted); }
+.mi-chart { position: relative; width: 100%; }
+.mi-chart canvas { max-height: none !important; }
+
+.mi-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mi-space-2) var(--mi-space-3);
+  list-style: none;
+  margin: 0 0 var(--mi-space-2);
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--mi-text);
+}
+.mi-legend li { display: inline-flex; align-items: center; gap: var(--mi-space-2); }
+.mi-legend__swatch { inline-size: 12px; block-size: 12px; border-radius: 3px; display: inline-block; }
+
+.mi-empty { color: var(--mi-text-muted); text-align: center; padding: var(--mi-space-4); }
+
+/* ---- הודעת קבצים שדולגו ---- */
+.mislaka-notice {
+  direction: rtl;
+  display: flex;
+  gap: var(--mi-space-3);
+  align-items: flex-start;
+  background: var(--mi-warning-bg);
+  border: 1px solid var(--mi-warning-border);
+  border-inline-start-width: 4px;
+  border-radius: 12px;
+  padding: var(--mi-space-3);
+  margin-block-end: var(--mi-space-4);
+  color: var(--mi-warning-text);
+  text-align: start;
+}
+.mislaka-notice__icon { font-size: 1.25rem; line-height: 1.4; flex: none; }
+.mislaka-notice__title { margin: 0 0 var(--mi-space-1); font-size: 1rem; font-weight: 700; color: var(--mi-warning-text); border: 0; padding: 0; }
+.mislaka-notice p { margin: 0; font-size: 0.9rem; }
+.mislaka-problem-list { margin: var(--mi-space-2) 0 0; padding-inline-start: var(--mi-space-4); font-size: 0.875rem; line-height: 1.6; overflow-wrap: anywhere; }
+.mislaka-notice__close {
+  margin-inline-start: auto;
+  flex: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: var(--mi-space-1) var(--mi-space-2);
+  cursor: pointer;
+}
+.mislaka-notice__close:hover { background: rgba(0, 0, 0, 0.06); }
+.mislaka-notice__close:focus-visible { outline: 2px solid var(--mi-accent); outline-offset: 2px; }
+
+/* ---- מצב עיבוד ---- */
+.mislaka-status {
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mi-space-3);
+  padding: var(--mi-space-4);
+  font-size: 1.05rem;
+  color: var(--mi-text);
+}
+.mislaka-status[hidden] { display: none; }
+.mislaka-spinner {
+  inline-size: 22px;
+  block-size: 22px;
+  border: 3px solid var(--mi-accent-soft);
+  border-block-start-color: var(--mi-accent);
+  border-radius: 50%;
+  animation: mi-spin 0.8s linear infinite;
+}
+@keyframes mi-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mislaka-spinner { animation-duration: 2.4s; }
+}
+
+/* ---- נקודות שבירה ---- */
+@media (min-width: 480px) {
+  .mi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .mi-card { padding: var(--mi-space-4); }
+}
+@media (min-width: 1024px) {
+  .mi-kpis { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .mi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mi-grid > .mi-card:first-child { grid-column: 1 / -1; }
+}

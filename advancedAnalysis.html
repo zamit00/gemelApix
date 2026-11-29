@@ -35,7 +35,7 @@
     
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
     <script src="data.js"></script>
     <script src="kochavimscript.js"></script>
     <script src="PensiaScript.js"></script>
@@ -2246,16 +2246,28 @@
                 </div>
             `;
             
-            // הרץ את כל 3 הניתוחים מיד (אסינכרוני)
-            Promise.all([
-                showRiskAnalysis(),
-                showFeesAnalysis(),
-                showReturnsAnalysis()
-            ]).then(() => {
-                // גם להריץ את ניתוח הפערים אוטומטית
-                analyzeGaps();
-            }).catch(error => {
-                console.error('❌ שגיאה בחישוב הניתוחים:', error);
+            // הרץ את כל 3 הניתוחים במקביל; כישלון של אחד לא משאיר ספינר תקוע ולא עוצר את האחרים
+            const runAnalysis = (fn, containerId, title) => Promise.resolve()
+                .then(fn)
+                .catch(error => {
+                    console.error(`שגיאה ב${title}:`, error);
+                    const el = document.getElementById(containerId);
+                    if (el) el.innerHTML = `
+                        <div class="analysis-card" role="alert" style="text-align: center; padding: 40px;">
+                            <h3 style="color: #b45309;">⚠️ לא ניתן היה להשלים את ${title}</h3>
+                            <p style="color: #555;">ייתכן שנתוני ההשוואה עדיין נטענים או שחלק מהנתונים חסרים. נסה לרענן את הדף.</p>
+                        </div>`;
+                    throw error;
+                });
+            Promise.allSettled([
+                runAnalysis(showRiskAnalysis, 'riskAnalysisContent', 'ניתוח הסיכון'),
+                runAnalysis(showFeesAnalysis, 'feesAnalysisContent', 'ניתוח דמי הניהול'),
+                runAnalysis(showReturnsAnalysis, 'returnsAnalysisContent', 'ניתוח התשואות')
+            ]).then(results => {
+                // ניתוח הפערים רק אם כל הניתוחים הצליחו
+                if (results.every(r => r.status === 'fulfilled')) {
+                    try { analyzeGaps(); } catch (error) { console.error('שגיאה בניתוח הפערים:', error); }
+                }
             });
         }
         

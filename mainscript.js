@@ -63,7 +63,14 @@ async function fetchJsonData(filename) {
     return response.json();
 }
 
-async function loadalldata() {
+// הנתונים (כ-4MB JSON) נטענים פעם אחת בלבד, גם אם כמה מקומות קוראים ל-loadalldata
+let loadAllDataPromise = null;
+function loadalldata() {
+    if (!loadAllDataPromise) loadAllDataPromise = loadAllDataOnce();
+    return loadAllDataPromise;
+}
+
+async function loadAllDataOnce() {
     try {
         const [dataM, dataB, dataP] = await Promise.all([
             fetchJsonData('dataJasonM.json'),

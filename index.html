@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="heb">
+<html lang="he">
 <head>
   <meta charset="UTF-8">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-41JX3YK216"></script>
@@ -10,30 +10,22 @@
   gtag('js', new Date());
   gtag('config', 'G-41JX3YK216');
 </script>
-	<script src="https://cdn.jsdelivr.net/npm/eruda"></script> 
-	<script>    
-	     eruda.init();
-	</script>
     <meta property="og:title" content="פיננסי-נט">
     <meta property="og:description" content="אתר השוואה לנתוני קופות גמל, קרנות השתלמות, קרנות פנסיה ופוליסות חסכון ">
     <meta property="og:image" content="https://i.postimg.cc/L4YLr22D/logoxnew.png">
     <meta property="og:url" content="https://zamit00.github.io">
     <meta property="og:type" content="website">
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="כאן תמצאו מידע מקיף על קופות גמל, קרנות השתלמות, קרנות פנסיה ופוליסות חסכון פרט, כולל השוואת נתונים, מחשבונים פיננסיים מתקדמים ותוכן מקצועי שיעזור לכם לקבל החלטות
 	    חכמות בנוגע לחיסכון הפנסיוני שלכם.">
 	<title> פיננסי-נט</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-3d@latest/dist/chartjs-chart-3d.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollToPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.24/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="mislaka-insights.css">
+    <script src="mislakaParser.js"></script>
+    <script src="mislakaCharts.js"></script>
     <script src="data.js"></script>
     <script src="kochavimscript.js"></script>
     <script src="PensiaScript.js"></script>
@@ -3230,7 +3222,9 @@
                         <h2 style="color: #333; font-size: 2.5rem; margin-bottom: 10px;">📊 סיכום הנתונים שלך</h2>
                         <p style="color: #666; font-size: 1.2rem;">כל המידע החשוב במקום אחד</p>
                     </div>
-                    
+
+                    <div id="mislakaNotice"></div>
+
                     <div class="data-grid-container">
                         <!-- פרטים אישיים -->
                         <div class="data-card">
@@ -3240,13 +3234,16 @@
                             </div>
                         </div>
                         
-                        <!-- גרף עוגה -->
+                        <!-- תמונת מצב: כרטיסי מדדים -->
                         <div class="data-card">
-                            <h3 style="color: #333; margin-bottom: 20px; font-size: 1rem; border-bottom: 3px solid #667eea; padding-bottom: 10px;">🥧 חלוקת הצבירה לפי מוצרים</h3>
-                            <canvas id="pieChart" style="max-height: 350px;"></canvas>
+                            <h3 style="text-align:center;color: #333; margin-bottom: 20px; font-size: 1.5rem; border-bottom: 3px solid #667eea; padding-bottom: 10px;">📈 תמונת מצב</h3>
+                            <div id="mislakaKpis" class="mislaka-insights"></div>
                         </div>
                     </div>
-                    
+
+                    <!-- גרפים: התפלגות, היום מול פרישה, מסלולי השקעה -->
+                    <div id="mislakaInsights" class="mislaka-insights"></div>
+
                       <!-- טבלת סיכום מפורטת -->
                       <div class="data-card-table" style="background: rgba(255,255,255,0.95); padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
                           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
@@ -3261,46 +3258,6 @@
                     
                 </div>
                 
-                <!-- תצוגת נתונים יפה -->
-                <div id="dataDisplayContainer">
-                    <div style="text-align: right; margin-bottom: 30px;">
-                        <h2 style="color: white; font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">📊 סיכום הנתונים שלך</h2>
-                        <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem;">כל המידע החשוב במקום אחד</p>
-                    </div>
-                    
-                    <div class="data-grid-container">
-                        <!-- פרטים אישיים -->
-                        <div class="data-card">
-                            <h3 style="color: #333; margin-bottom: 20px; font-size: 1.5rem; border-bottom: 3px solid #667eea; padding-bottom: 10px;">👤 פרטים אישיים</h3>
-                            <div id="personalInfo" dir="rtl" style="color: #555; line-height: 1.8;">
-                                <!-- כאן יוצגו הפרטים האישיים -->
-                            </div>
-                        </div>
-                        
-                        <!-- גרף עוגה -->
-                        <div dir="rtl" class="data-card">
-                             <h3 style="color: #333; margin-bottom: 20px; font-size: 1.5rem; border-bottom: 3px solid #667eea; padding-bottom: 10px; text-align:center;">🥧 חלוקת הצבירה לפי מוצרים</h3>
-                            <canvas id="pieChart" style="max-height: 300px;"></canvas>
-                        </div>
-                    </div>
-                    
-                    <!-- טבלת סיכום מפורטת -->
-                    <div dir="rtl" class="data-card">
-                        <h3 style="color: #333; margin-bottom: 20px; font-size: 1.5rem; border-bottom: 3px solid #667eea; padding-bottom: 10px;">📋 סיכום מפורט לפי מוצרים</h3>
-                        <div dir="rtl" id="detailedSummary" style="overflow-x: auto;">
-                            <!-- כאן תוצג הטבלה המפורטת -->
-                        </div>
-                    </div>
-                    
-                    <div style="text-align: center; margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 15px;"> 
-                        <button class="cta-button" id="advancedAnalysisBtnMain2" onclick="sessionStorage.removeItem('riskProfile'); sessionStorage.removeItem('riskScore'); sessionStorage.removeItem('riskSource'); window.location.href='advancedAnalysis.html';" 
-                         disabled
-                         style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                          color: white; border: none; padding: 15px 40px; border-radius: 25px;
-                          font-size: 1.1rem; cursor: not-allowed; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-                           transition: all 0.3s ease; max-width: 400px; width: 100%; opacity: 0.5;">📊 ניתוח מתקדם</button>
-                    </div>
-                </div>
                 
                 <div class="chart-container" id="chartContainer" style="display: none;">
                     <h3>תצוגת גרף סכומי יתרות</h3>
@@ -3474,13 +3431,13 @@
         <div class="flex-container-row feature-card-container" style="margin-bottom: 30px;">
            
                 <div class="feature-card">
-                    <div class="feature-icon"><img src="advicing.png" width="120" height="auto"/></div>
+                    <div class="feature-icon"><img src="advicing.png" width="120" loading="lazy" decoding="async" alt=""/></div>
                     <h3 class="feature-title">יעוץ פנסיוני אישי ומקצועי</h3>
                     <p class="feature-description"> אני אבנה עבורך אסטרטגיה פנסיונית מותאמת למטרות ולמצב הכלכלי הייחודי שלך</p>
                     <a href="#consultation" class="cta-button smallfont" onclick="openConsultationForm()">קבל יעוץ</a>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><img src="tesuot.png" width="100" height="auto"/></div>
+                    <div class="feature-icon"><img src="tesuot.png" width="100" loading="lazy" decoding="async" alt=""/></div>
                     <h3 class="feature-title">ניתוח תשואות מתקדם</h3>
                     <p class="feature-description">בכלים של האתר תוכל לבצע ניתוחים  בצורה מקצועית וייחודית</p>
                     <div class="tools-dropdown">
@@ -3494,7 +3451,7 @@
                     </div>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><img src="manwithcomputure.png" width="100" height="auto"/></i></div>
+                    <div class="feature-icon"><img src="manwithcomputure.png" width="100" loading="lazy" decoding="async" alt=""/></div>
                     <h3 class="feature-title">מחשבונים  מגוונים</h3>
                     <p class="feature-description">במחשבונים של האתר תוכל לחשב ערך עתידי, הפקדה נדרשת לסכום מטרה והחזרי הלוואה חודשיים</p>
                     <div class="calculator-dropdown">
@@ -3512,19 +3469,19 @@
             <div class="flex-container-row feature-card-container" style="margin-bottom: 30px;">
                 
                 <div class="feature-card">
-                    <div class="feature-icon"><img src="ofisikon.png" width="100" height="auto"/></div>
+                    <div class="feature-icon"><img src="ofisikon.png" width="100" loading="lazy" decoding="async" alt=""/></div>
                     <h3 class="feature-title">התאמה  לאופי סיכון</h3>
                     <p class="feature-description">באמצעות שאלון סיכון קצר אוכל לאפיין את רמת הסיכון שלך ולבדוק את התאמת מסלולי ההשקעה שלך לרמת הסיכון.</p>
                     <a href="#" onclick="openRiskQuestModal(); return false;" class="cta-button smallfont">עבור לשאלון סיכון 🎯</a>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><img src="sherut.png" width="100" height="auto"/></div>
+                    <div class="feature-icon"><img src="sherut.png" width="100" loading="lazy" decoding="async" alt=""/></div>
                     <h3 class="feature-title">ייעוץ פרישה</h3>
                     <p class="feature-description">תכנון פרישה נכון ימקסם את ההכנסות נטו שלך בתקופת הפנסיה תוך ניצול מקסימלי של הטבות המס</p>
                     <a href="#contact" class="cta-button smallfont" onclick="openConsultationForm()">צור קשר</a>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><img src="gemelorpolisa.png" width="100" height="auto"/></div>
+                    <div class="feature-icon"><img src="gemelorpolisa.png" width="100" loading="lazy" decoding="async" alt=""/></div>
                     <h3 class="feature-title">חסכון פרטי</h3>
                     <p class="feature-description"><span style="font-weight: bold;">קופת גמל להשקעה</span> או <span style="font-weight: bold;">פוליסת חסכון?</span> שתיהן מאפשרות להשקיע באופן פשוט, ליהנות מניהול מקצועי וממגוון מסלולי השקעה – אך יש ביניהן הבדלים מהותיים שכדאי להכיר.</p>
                     <a href="#contact" class="cta-button smallfont" onclick="openComparisonModal()">להשוואה</a>
@@ -4158,65 +4115,6 @@
         const generateReportBtn = document.getElementById('generateReport');
         const closeFileUploadSectionBtn = document.getElementById('closeFileUploadSection');
 
-        function cleanVal(val, def = null) {
-            if (val === undefined || val === null || typeof val === 'object') return def;
-            return val;
-        }
-
-        // הופך ערך ל-array תמיד (undefined/null → [], אובייקט יחיד → [obj], מערך → 그대로)
-        function toArray(val) {
-            if (!val) return [];
-            return Array.isArray(val) ? val : [val];
-        }
-
-        function getElementText(parent, tag) {
-            let isNil
-            const el = parent?.getElementsByTagName?.(tag)?.[0];
-            if (!el) return null;
-            isNil = el.getAttribute?.('xsi:nil') === 'true';
-             if (isNil) return null;
-            //  אם יש צורך להחזיר ערך מיוחד עבור אלמנטים עם xsi
-            let pnil={
-                2:'p2:nil',
-                3:'p3:nil', 
-                4:'p4:nil',
-                5:'p5:nil',
-                6:'p6:nil',
-                7:'p7:nil', 
-                8:'p8:nil'
-            }
-            for(const k in pnil){
-                 if(el.getAttribute?.(pnil[k])==='true') return null;
-            }
-            return (el.textContent ?? '').trim() || null;
-        }
-
-        // חיתוך תאריך מהכותרת בפורמט YYYYMMDD
-        function sliceDate8(v) {
-            const s = cleanVal(v, null);
-            if (!s) return null;
-            return String(s).slice(6, 8)+"/"+String(s).slice(4, 6)+"/"+String(s).slice(0, 4);
-        }
-
-        // שמירת 9 הספרות האחרונות של ת"ז/מזהה לקוח
-        function last9Digits(v) {
-            const s = cleanVal(v, null);
-            if (!s) return null;
-            const onlyDigits = String(s).replace(/\D+/g, '');
-            if (!onlyDigits) return null;
-            return onlyDigits.slice(-9);
-        }
-        function num(val) {
-            if (val == null || val === '') return null;
-            const n = Number(val);
-            return Number.isFinite(n) ? n : val;
-        }
-        function parseDateYYYYMMDD(val) {
-            if (!val || String(val).length < 8) return val ?? null;
-            const s = String(val);
-            return `${s.slice(6,8)}/${s.slice(4,6)}/${s.slice(0,4)}`;
-        }
-
         // Drag and drop functionality
         fileUploadArea.addEventListener('dragover', (e) => {
             e.preventDefault();
@@ -4266,12 +4164,22 @@
                 }
             });
             
+            if (files.length > 0 && uploadedFiles.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'לא נבחרו קובצי XML',
+                    html: '<p dir="rtl">יש להעלות את קובצי ה-XML שהתקבלו מהמסלקה הפנסיונית.</p>',
+                    confirmButtonText: 'הבנתי',
+                });
+                return;
+            }
+
             displayUploadedFiles();
-            
+
             if(uploadedFiles.length > 0) {
                 setTimeout(() => {
                     processFilesBtn.click();
-                }, 3500);
+                }, 1500);
             }
         }
 
@@ -4285,14 +4193,6 @@
                    file.name.toLowerCase().endsWith('.xml');
         }
 
-        function readFileAsText(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = e => resolve(e.target.result);
-                reader.onerror = reject;
-                reader.readAsText(file);
-            });
-        }
 
     // הצגת הקבצים שהועלו   
         function displayUploadedFiles() {
@@ -4324,7 +4224,7 @@
             if (pensiaVfiles > 0) parts.push(`${pensiaVfiles} קבצי פנסיה ותיקה`);
             if (bituachfiles > 0) parts.push(`${bituachfiles} קבצי ביטוח`);
 
-            const fileSentence = "הועלו " + parts.join(", ");
+            const fileSentence = "הועלו " + (parts.length ? parts.join(", ") : `${uploadedFiles.length} קבצים`);
                 fileItem.innerHTML = `
                     <div dir="rtl" class="file-info" style="text-align: right;">
                         <i class="file-icon ${fileIcon}"></i>
@@ -4345,24 +4245,17 @@
             }
         }
 
-        function formatFileSize(bytes) {
-            if (bytes === 0) return '0 Bytes';
-            const k = 1024;
-            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-        }
 
-        // Process files button
-        processFilesBtn.addEventListener('click', async () => {
-            // ⚡ RESET ALL GLOBAL VARIABLES BEFORE PROCESSING
+        // ===== עיבוד קובצי המסלקה =====
+        // הניתוח עצמו נמצא ב-mislakaParser.js. כאן: קריאה, התקדמות, שגיאות ותצוגה.
+        // עיקרון: אף קובץ או מוצר לא נתמך לא יתקע את המסך — תמיד מוצגות תוצאות או הודעה ברורה.
+        const PROCESS_WATCHDOG_MS = 60000;
+        let isProcessingFiles = false;
+
+        function resetParsedState() {
             taarichLeyda = '';
             dataMislaka = null;
-            sumSugMutzar = {
-                '1': [0, 0,0,0,0], '2': [0, 0,0,0,0], '2_1': [0, 0,0,0,0], '2_2': [0, 0,0,0,0], '3': [0, 0,0,0,0],
-                '4': [0, 0,0,0,0], '5': [0, 0,0,0,0], '6': [0, 0,0,0,0], '7': [0, 0,0,0,0], '8': [0, 0,0,0,0],
-                '9': [0, 0,0,0,0], '10': [0, 0,0,0,0]
-            };
+            sumSugMutzar = {};
             pirteiHeshbon = [];
             DataAll = [];
             kodMaslulSet = new Set();
@@ -4372,526 +4265,123 @@
             yitrotLeGilPrisha = '';
             masluleiHashkaa = [];
             sheabudIkulHalvaa = [];
-            
-            // Destroy existing chart if any
-            if (myChart) {
-                myChart.destroy();
-                myChart = null;
+        }
+
+        function setProcessingStatus(message) {
+            let status = document.getElementById('mislakaStatus');
+            if (!status) {
+                status = document.createElement('div');
+                status.id = 'mislakaStatus';
+                status.className = 'mislaka-status';
+                status.setAttribute('role', 'status');
+                status.setAttribute('aria-live', 'polite');
+                uploadedFilesDiv.appendChild(status);
             }
-            
+            status.hidden = !message;
+            status.innerHTML = message ? `<span class="mislaka-spinner" aria-hidden="true"></span><span></span>` : '';
+            if (message) status.lastElementChild.textContent = message;
+        }
+
+        function backToUploadState() {
+            setProcessingStatus('');
+            uploadedFiles = [];
+            fileInput.value = '';
+            uploadedFilesTitle.style.display = '';
+            filesList.style.display = '';
+            uploadedFilesDiv.style.display = 'none';
+            fileUploadArea.style.display = 'block';
+            document.getElementById('dataDisplayContainer').style.display = 'none';
+        }
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, ch => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        function describeProblems(report) {
+            const items = [
+                ...report.skippedFiles.map(s => `<li><b>${escapeHtml(s.file)}</b> — ${escapeHtml(s.reason)}</li>`),
+                ...report.unsupportedProducts.map(u => `<li><b>${escapeHtml(u.file)}</b>${u.provider ? ' (' + escapeHtml(u.provider) + ')' : ''} — ${escapeHtml(u.reason)}</li>`),
+            ];
+            return items.length ? `<ul class="mislaka-problem-list">${items.join('')}</ul>` : '';
+        }
+
+        function showFatalProcessingError(title, detailsHtml) {
+            backToUploadState();
+            Swal.fire({
+                icon: 'error',
+                title,
+                html: `<div dir="rtl" style="text-align:right">${detailsHtml}
+                       <p style="margin-top:12px;color:#555">ודא שהעלית את קובצי ה-XML המקוריים שהתקבלו מהמסלקה הפנסיונית ונסה שוב.</p></div>`,
+                confirmButtonText: 'הבנתי',
+                width: 'clamp(300px, 92vw, 560px)',
+            });
+        }
+
+        async function readUploadedFiles(files) {
+            const result = [];
+            for (let i = 0; i < files.length; i++) {
+                setProcessingStatus(`קורא קובץ ${i + 1} מתוך ${files.length}...`);
+                try {
+                    result.push({ name: files[i].name, text: await MislakaParser.readFileAsText(files[i]) });
+                } catch (err) {
+                    result.push({ name: files[i].name, text: '', readError: err.message });
+                }
+            }
+            return result;
+        }
+
+        processFilesBtn.addEventListener('click', async () => {
+            if (isProcessingFiles) return;
+            if (uploadedFiles.length === 0) return;
+            isProcessingFiles = true;
+            resetParsedState();
+            destroyMislakaCharts();
             uploadedFilesTitle.style.display = 'none';
             filesList.style.display = 'none';
-            if (uploadedFiles.length === 0) {
-                console.warn('⚠️ No files to process!');
-                return;
-            }    
-           
             fileDataDisplay.style.display = 'none';
+
+            const watchdog = setTimeout(() => {
+                if (!isProcessingFiles) return;
+                isProcessingFiles = false;
+                showFatalProcessingError('העיבוד ארך זמן רב מדי', '<p>לא הצלחנו להשלים את עיבוד הקבצים.</p>');
+            }, PROCESS_WATCHDOG_MS);
+
             try {
-                const groupedSums = {};
-                let overallTotalSum = 0;
-                let shemPrati = '';
-                let shemMishpacha = '';
-                let misparCellulari = '';
-                let eMail = '';
-                let misparZihuyLakoach = '';
-                let taarichNechnut = '';
-                let gilPrishaValue = '';
-                let gil = '';
-                
-                let sumSugMutzarGilPrishaTzafuy = {};
-                let sumSugMutzarGilPrishaLeloPremiyot = {};
-                let kitzvaSugMutzarGilPrishaTzafuy = {};
-                let kitzvaSugMutzarGilPrishaLeloPremiyot = {};
-                
-                for (const file of uploadedFiles) {
-                    const xmlString = await readFileAsText(file);
-                    const result = new DOMParser().parseFromString(xmlString, "text/xml");
-                    let pensiaVatikaOHadasha = '';
-                    
-                    try {
-                        // Helper function to get element text content
-                        //const getElementText = (parent, tagName) => {
-                       //     const element = parent.getElementsByTagName(tagName)[0];
-                       //     return element ? element.textContent.trim() : '';
-                       // };
+                const files = await readUploadedFiles(uploadedFiles);
+                setProcessingStatus('מנתח את הנתונים...');
+                await new Promise(r => setTimeout(r, 0)); // לאפשר לממשק להתעדכן לפני הניתוח
+                const parsed = MislakaParser.parseMislakaFiles(files);
+                if (!isProcessingFiles) return; // ה-watchdog כבר טיפל
 
-                        const mimshak = result.getElementsByTagName('Mimshak')[0];
-                        if (!mimshak) {
-                            throw new Error('לא נמצא אלמנט Mimshak בקובץ XML');
-                        }
-                        const yeshutYatzran = mimshak.getElementsByTagName('YeshutYatzran')[0];
-                        if (!yeshutYatzran) {
-                                throw new Error('לא נמצא אלמנט YeshutYatzran בקובץ XML');
-                        }
-                        const mutzarim = yeshutYatzran.getElementsByTagName('Mutzarim')[0];
-                        const mutzar = mutzarim ? mutzarim.getElementsByTagName('Mutzar')[0] : null;
-                        if (!mutzar) {
-                            console.warn('לא נמצאו נתוני מוצר בקובץ זה—דילוג.');
-                            await connection.commit();
-                            return;
-                        }
-                        const netuneiMutzar = mutzar.getElementsByTagName('NetuneiMutzar')[0];
-                        const sugMutzar = cleanVal(getElementText(netuneiMutzar, 'SUG-MUTZAR'));
-                        const yeshutLakoach = netuneiMutzar ? netuneiMutzar.getElementsByTagName('YeshutLakoach')[0] : null;
-                    
-                        /*פרטים אישיים*/
-                        if(shemPrati===''){shemPrati = cleanVal(yeshutLakoach ? getElementText(yeshutLakoach, 'SHEM-PRATI') : '')};
-                        if(shemMishpacha===''){shemMishpacha = cleanVal(yeshutLakoach ? getElementText(yeshutLakoach, 'SHEM-MISHPACHA') : '')};
-                        if(misparCellulari===''){misparCellulari = cleanVal(yeshutLakoach ? getElementText(yeshutLakoach, 'MISPAR-CELLULARI') : '') || ''};
-                        if(eMail===''){eMail = cleanVal(yeshutLakoach ? getElementText(yeshutLakoach, 'E-MAIL') : '') || ''};
-                        if(misparZihuyLakoach===''){ misparZihuyLakoach = last9Digits(yeshutLakoach ? getElementText(yeshutLakoach, 'MISPAR-ZIHUY-LAKOACH') : '')};
-                        
-                        if(taarichLeyda===''){ 
-                            taarichLeyda = cleanVal(yeshutLakoach ? getElementText(yeshutLakoach, 'TAARICH-LEYDA') : '');
-                            
-                            const birthYear = parseInt(taarichLeyda.slice(0,4));
-                            const currentYear = new Date().getFullYear();
-                            gil = currentYear - birthYear;
-                            
-                            // שמירה ב-sessionStorage לשימוש בעמוד הניתוח המתקדם
-                            sessionStorage.setItem('gilForAdvancedAnalysis', gil);
-                            sessionStorage.setItem('ageToRetirementForAdvancedAnalysis', 67-Number(gil));
-                        };
-                        
-                        pratimIshim={shemPrati,shemMishpacha,misparCellulari,eMail,misparZihuyLakoach,taarichLeyda,gil};
-                       
-                        /*יתרות מוצרים*/
-                        const heshbonotOPolisot = mutzar.getElementsByTagName('HeshbonotOPolisot')[0];
-                        const heshbonotElements = heshbonotOPolisot ? heshbonotOPolisot.getElementsByTagName('HeshbonOPolisa') : [];
-                        const heshbonot = Array.from(heshbonotElements);
-                        for (const heshbon of heshbonot) {
+                const { report } = parsed;
+                if (report.processedFiles.length === 0) {
+                    showFatalProcessingError('לא נמצאו נתונים שניתן להציג',
+                        '<p>אף אחד מהקבצים לא הכיל מוצר נתמך:</p>' + describeProblems(report));
+                    return;
+                }
 
-                            let mekademGilPrishaTzafuy = '';
-                            if(taarichNechnut==='') {taarichNechnut = sliceDate8(cleanVal(getElementText(heshbon, 'TAARICH-NECHONUT')))};
-                            if(sugMutzar==='2') {pensiaVatikaOHadasha = cleanVal(getElementText(heshbon, 'PENSIA-VATIKA-O-HADASHA'))};
-                            const statusPolisaOCheshbon=cleanVal(getElementText(heshbon,'STATUS-POLISA-O-CHESHBON'))
-                            const taarichHitztarfutMutzar = cleanVal(getElementText(heshbon, 'TAARICH-HITZTARFUT-MUTZAR'));
-                            const maslulBituach = heshbon.getElementsByTagName('MaslulBituach')[0];
-                            const shemMaslulHabituah = cleanVal(maslulBituach ? getElementText(maslulBituach, 'SHEM-MASLUL-HABITUAH') : '') || '';
-                            const sugPolisa=cleanVal(getElementText(heshbon,'SUG-POLISA'))
-                            const prtTakzivElements = heshbon.getElementsByTagName('PirteiTaktziv');
-                            const prtTakziv = Array.from(prtTakzivElements);
-                            const ksafimPturim = cleanVal(getElementText(heshbon,'TIKUN-190'))
-                            var PirteiHafkadaAchrona=[]
-                            var pirteiHaasaka=[]
-                            for (const p of prtTakziv) {
+                // עדכון המשתנים הגלובליים שבשימוש התצוגה והניתוח המתקדם
+                taarichLeyda = parsed.taarichLeyda;
+                sumSugMutzar = parsed.sumSugMutzar;
+                pirteiHeshbon = parsed.pirteiHeshbon;
+                kodMaslulSet = parsed.kodMaslulSet;
+                sheabudIkulHalvaa = parsed.statusData;
+                pratimIshim = parsed.pratimIshim;
+                DataAll = [pratimIshim, sumSugMutzar, parsed.accounts, parsed.pitzuimData];
+                if (parsed.gil !== '') {
+                    sessionStorage.setItem('gilForAdvancedAnalysis', parsed.gil);
+                    sessionStorage.setItem('ageToRetirementForAdvancedAnalysis', 67 - Number(parsed.gil));
+                }
 
-                                const blockItrot = p.getElementsByTagName('BlockItrot')[0];
-                                const yitrotElement = blockItrot ? blockItrot.getElementsByTagName('Yitrot')[0] : null;
-                                const perutYitrotElements = yitrotElement ? yitrotElement.getElementsByTagName('PerutYitrot') : [];
-                                const yitrot = Array.from(perutYitrotElements);
-                                const pirteiHafkadaHarona=p.getElementsByTagName('PirteiHafkadaAchrona')[0] || null;
-                                if (statusPolisaOCheshbon==='1' && pirteiHafkadaHarona){
-                                    const PerutPirteiHafkadaAchronaElements=pirteiHafkadaHarona.getElementsByTagName('PerutPirteiHafkadaAchrona');
-                                    const PerutPirteiHafkadaAchrona=Array.from(PerutPirteiHafkadaAchronaElements);
-                                    for (const hafkadaAchrona of PerutPirteiHafkadaAchrona) {
-                                        const taarichHafkadHachrona=cleanVal(getElementText(hafkadaAchrona,'TAARICH-ERECH-HAFKADA'));
-                                        const sugHafkada=cleanVal(getElementText(hafkadaAchrona,'SUG-HAFKADA'));
-                                        const totalHafkadaHachrona=cleanVal(getElementText(hafkadaAchrona,'TOTAL-HAFKADA'))
-                                        if(PirteiHafkadaAchrona.length===0){
-                                            PirteiHafkadaAchrona.push({
-                                                taarichHafkadHachrona:taarichHafkadHachrona,
-                                                sugHafkada:sugHafkada,
-                                                totalHafkadaHachrona:totalHafkadaHachrona   
-                                            })
-                                        }
-                                        else{
-                                            
-                                            if(Number(PirteiHafkadaAchrona[0].taarichHafkadHachrona)<Number(taarichHafkadHachrona)){
-                                                PirteiHafkadaAchrona=[];
-                                                PirteiHafkadaAchrona.push({
-                                                    taarichHafkadHachrona:taarichHafkadHachrona,
-                                                    sugHafkada:sugHafkada,
-                                                    totalHafkadaHachrona:totalHafkadaHachrona   
-                                                })
-                                            }
-                                        }
-                                        
-                                    }
-                                }
-                            
-                                for (const yitra of yitrot) {
-                                    const totalChisachonMtzbr = cleanVal(getElementText(yitra, 'TOTAL-CHISACHON-MTZBR')) || 0;
-                                    const totalErkeiPidion = cleanVal(getElementText(yitra, 'TOTAL-ERKEI-PIDION')) || 0;
-                                    if(sugMutzar!=='2'){
-                                        sumSugMutzar[sugMutzar][0] = (sumSugMutzar[sugMutzar][0] || 0) + parseFloat(totalErkeiPidion);    
-                                        // סכומים נשמרים רק ב-sessionStorage בסוף התהליך
-                                    }
-                                    else{
-                                        if(pensiaVatikaOHadasha==='1'){
-                                            sumSugMutzar[sugMutzar+'_1'][0] = (sumSugMutzar[sugMutzar+'_1'][0] || 0) + parseFloat(totalErkeiPidion);    
-                                        }
-                                        else{
-                                            sumSugMutzar[sugMutzar+'_2'][0] = (sumSugMutzar[sugMutzar+'_2'][0] || 0) + parseFloat(totalErkeiPidion);    
-                                        }
-
-                                    }
-                                }
-                               
-                            }
-                          
-                            /*יתרות לגיל פרישה*/
-                            if(sugMutzar==='1' || (sugMutzar==='2' && pensiaVatikaOHadasha==='2')) {
-                                const yitraLefiGilPrisha = heshbon.getElementsByTagName('YitraLefiGilPrisha')[0];
-                                if(yitraLefiGilPrisha) {
-                                    const kupot = yitraLefiGilPrisha.getElementsByTagName('Kupot')[0];
-                                    const kupa = kupot ? kupot.getElementsByTagName('Kupa')[0] : null;
-                                    
-                                    const tzviratLeloPremiyot = parseFloat(cleanVal(getElementText(yitraLefiGilPrisha, 'TZVIRAT-CHISACHON-CHAZUYA-LELO-PREMIYOT')) || 0);
-                                    const totalMitztaberTzafuy = parseFloat(cleanVal(getElementText(yitraLefiGilPrisha, 'TOTAL-CHISACHON-MITZTABER-TZAFUY')) || 0);
-                                    const kitzvaTzfuya = parseFloat(cleanVal(getElementText(yitraLefiGilPrisha, 'KITZVAT-HODSHIT-TZFUYA')) || 0);
-                                    const schumKitzvat = parseFloat(cleanVal(kupa ? getElementText(kupa, 'SCHUM-KITZVAT-ZIKNA') : '') || 0);
-                                    const gilPrisha = cleanVal(getElementText(yitraLefiGilPrisha, 'GIL-PRISHA')) || '';
-                                    mekademGilPrishaTzafuy=cleanVal(getElementText(yitraLefiGilPrisha, 'MEKADEM-MOVTACH-LEPRISHA')) || '';
-                                    // הוספת הערכים לאובייקטים המתאימים
-                                    const mutzarKey = sugMutzar === '2' ? sugMutzar + '_' + pensiaVatikaOHadasha : sugMutzar;
-                                    sumSugMutzar[mutzarKey][1] = sumSugMutzar[mutzarKey][1] + tzviratLeloPremiyot;
-                                    sumSugMutzar[mutzarKey][2] = sumSugMutzar[mutzarKey][2] + totalMitztaberTzafuy;
-                                    sumSugMutzar[mutzarKey][3] = sumSugMutzar[mutzarKey][3] + kitzvaTzfuya;
-                                    sumSugMutzar[mutzarKey][4] = sumSugMutzar[mutzarKey][4] + schumKitzvat;
-                                    
-                                    if(!gilPrishaValue && gilPrisha) {
-                                        gilPrishaValue = gilPrisha;
-                                    }
-                                }
-                            }
-                            
-                            /*פירוט חשבונות ברמת החשבון*/
-                            let shemMaasik='';
-
-                            var maasikimSet = new Set();
-                            const shemYatzran = getElementText(yeshutYatzran, 'SHEM-YATZRAN');
-                            const yeshutMaasikElements = netuneiMutzar ? netuneiMutzar.getElementsByTagName('YeshutMaasik') : [];
-                            const yeshutMaasikArray = Array.from(yeshutMaasikElements);
-                            for (const yeshutMaasik of yeshutMaasikArray) { 
-                                const mprMaasikBeYatzran = cleanVal(getElementText(yeshutMaasik, 'MPR-MAASIK-BE-YATZRAN'));
-                                const shemMaasik = cleanVal(getElementText(yeshutMaasik, 'SHEM-MAASIK')) || 'לא ידוע';
-                                const misparMezaheMaasik = cleanVal(getElementText(yeshutMaasik, 'MISPAR-MEZAHE-MAASIK')) || '';
-                                const sugMezaheMaasik = cleanVal(getElementText(yeshutMaasik, 'SUG-MEZAHE-MAASIK')) || ''; 
-                            
-                                maasikimSet.add(`${sugMezaheMaasik}-${misparMezaheMaasik}-${mprMaasikBeYatzran}-${shemMaasik}`)   
-                            }
-                    
-                            const misparPolisaOHeshbon = cleanVal(getElementText(heshbon, 'MISPAR-POLISA-O-HESHBON'), 0);
-                            const shemTochnit = cleanVal(getElementText(heshbon, 'SHEM-TOCHNIT'));
-                            const tsua = heshbon.getElementsByTagName('Tsua')[0];
-                            const sheurTesuaNetoH = cleanVal(tsua ? getElementText(tsua, 'SHEUR-TSUA-NETO') : '', '');
-
-                            const perutShiabudIkul = heshbon.getElementsByTagName('PerutShiabudIkul')[0];
-                            const hutalSHiabud = cleanVal(perutShiabudIkul ? getElementText(perutShiabudIkul, 'HUTAL-SHIABUD') : '');
-                            const hutalIkul = cleanVal(perutShiabudIkul ? getElementText(perutShiabudIkul, 'HUTAL-IKUL') : '');
-                            
-                            const halvaa = heshbon.getElementsByTagName('Halvaa')[0];
-                            const yeshHalvaaBamutzar = cleanVal(halvaa ? getElementText(halvaa, 'YESH-HALVAA-BAMUTZAR') : '');
-                            
-                            const pirteyTvia = heshbon.getElementsByTagName('PirteyTvia')[0];
-                            const yeshTvia = cleanVal(pirteyTvia ? getElementText(pirteyTvia, 'YESH-TVIA') : '');
-                            sheabudIkulHalvaa.push({
-                                sugMutzar:sugMutzar,
-                                pensiaVatikaOHadasha:pensiaVatikaOHadasha,
-                                misparPolisaOHeshbon:misparPolisaOHeshbon,
-                                hutalSHiabud:hutalSHiabud,
-                                hutalIkul:hutalIkul,
-                                yeshHalvaaBamutzar:yeshHalvaaBamutzar,
-                                yeshTvia:yeshTvia
-                            });
-                            
-
-                            for (const p of prtTakziv) {
-                                const haasaka= p.getElementsByTagName('PirteiHaasaka')[0]
-                                kodChisuvSacharHeshbon = cleanVal(getElementText(haasaka, 'KOD-CHISHUV-SACHAR-POLISA-O-HESHBON')) || 0;
-                                sacharPolisa=cleanVal(getElementText(haasaka,'SACHAR-POLISA')) || 0;
-                                pirteiHaasaka.push({
-                                    kodChisuvSacharHeshbon:kodChisuvSacharHeshbon,
-                                    sacharPolisa:sacharPolisa
-                                }
-                                )
-                                
-   
-                                const blockItrot = p.getElementsByTagName('BlockItrot')[0];
-                                const yitrotElement = blockItrot ? blockItrot.getElementsByTagName('Yitrot')[0] : null;
-                                const perutYitrot =yitrotElement? yitrotElement.getElementsByTagName('PerutYitrot') : "";
-                                const pirteiOved = p.getElementsByTagName('PirteiOved')[0];
-                                const sugTochnitOhHeshbon = cleanVal(pirteiOved ? getElementText(pirteiOved, 'SUG-TOCHNIT-O-CHESHBON') : '');
-                                const mprMaasikBeYatzran = cleanVal(pirteiOved ? getElementText(pirteiOved, 'MPR-MAASIK-BE-YATZRAN') : '');
-                                
-                                if(mprMaasikBeYatzran){
-                                    maasikimSet=Array.from(maasikimSet);
-                                    for(const maasikim of maasikimSet){
-                                        if(maasikim.split('-')[2]===mprMaasikBeYatzran && Number(maasikim.split('-')[0])!==6){
-                                            shemMaasik=maasikim.split('-')[3];
-                                            break;
-                                        }
-                                        else{
-                                            shemMaasik='לא ידוע';
-                                        }
-                                    }
-
-                                }
-                                let yitratKaspeyTagmulimValue = 0;
-                                const nesilutTag = yitrotElement ? yitrotElement.getElementsByTagName('NesilutTag') : null;
-                                if (nesilutTag) {
-                                    const nesilutTagArray = Array.from(nesilutTag);
-                                    for (const nesilut of nesilutTagArray) {
-                                        const yitratKaspeyTagmulim = cleanVal(getElementText(nesilut, 'YITRAT-KASPEY-TAGMULIM')) || 0;
-                                        yitratKaspeyTagmulimValue = yitratKaspeyTagmulimValue + parseFloat(yitratKaspeyTagmulim);
-                                    }
-                                }
-                                let pitzuimPturimMaavidimKodmim=0;
-                                let erechPidionPitzuimLeKitzbaMaavidimKodmim=0;
-                                let tzviratPitzuimMaavidimKodmimBeretzefKitzba=0;
-                                let tzviratPitzuimMaavidimKodmimBeretzefZechuyot=0;
-                                let tzviratPitzuim31121999LeKitzba=0;
-                                let erechPidionPitzuimMaasikNochechi=0;
-                                let erechPidionMarkivPitzuimLemasNochechi=0;
-                                let erechPidionPitzuimMaavidimKodmimRetzefZehuyut=0;
-                                let erechPidionPitzuimLeHonMaavidimKodmim=0;
-                                let yitratPitzuimLeLoHitchashbenot=0;
-                                let kayamRetzefPitzuimKitzba=0;
-                                let kayamRetzefPitzuimZechuyot=0;
-
-                                const kaspeyPizoyimElements = yitrotElement ? yitrotElement.getElementsByTagName('YitrotShonot') : null;
-                                if (kaspeyPizoyimElements && kaspeyPizoyimElements.length > 0) {
-                                    const kaspeyPizoyim = kaspeyPizoyimElements[0];
-                                    pitzuimPturimMaavidimKodmim = cleanVal(getElementText(kaspeyPizoyim, 'TZVIRAT-PITZUIM-PTURIM-MAAVIDIM-KODMIM')) || 0;
-                                    erechPidionPitzuimLeKitzbaMaavidimKodmim = cleanVal(getElementText(kaspeyPizoyim, 'ERECH-PIDION-PITZUIM-LEKITZBA-MAAVIDIM-KODMIM')) || 0;
-                                    tzviratPitzuimMaavidimKodmimBeretzefKitzba = cleanVal(getElementText(kaspeyPizoyim, 'TZVIRAT-PITZUIM-MAAVIDIM-KODMIM-BERETZEF-KITZBA')) || 0;
-                                    tzviratPitzuimMaavidimKodmimBeretzefZechuyot = cleanVal(getElementText(kaspeyPizoyim, 'TZVIRAT-PITZUIM-MAAVIDIM-KODMIM-BERETZEF-ZECHUYOT')) || 0;
-                                    tzviratPitzuim31121999LeKitzba = cleanVal(getElementText(kaspeyPizoyim, 'TZVIRAT-PITZUIM-31-12-1999-LEKITZBA')) || 0;
-                                    erechPidionPitzuimMaasikNochechi = cleanVal(getElementText(kaspeyPizoyim, 'ERECH-PIDION-PITZUIM-MAASIK-NOCHECHI')) || 0;
-                                    erechPidionMarkivPitzuimLemasNochechi = cleanVal(getElementText(kaspeyPizoyim, 'ERECH-PIDION-MARKIV-PITZUIM-LEMAS-NOCHECHI')) || 0;
-                                    erechPidionPitzuimMaavidimKodmimRetzefZehuyut = cleanVal(getElementText(kaspeyPizoyim, 'ERECH-PIDION-PITZUIM-MAAVIDIM-KODMIM-RETZEF-ZEHUYUT')) || 0;
-                                    erechPidionPitzuimLeHonMaavidimKodmim = cleanVal(getElementText(kaspeyPizoyim, 'ERECH-PIDION-PITZUIM-LEHON-MAAVIDIM-KODMIM')) || 0;
-                                    yitratPitzuimLeLoHitchashbenot = cleanVal(getElementText(kaspeyPizoyim, 'YITRAT-PITZUIM-LELO-HITCHASHBENOT')) || 0;
-                                    kayamRetzefPitzuimKitzba = cleanVal(getElementText(kaspeyPizoyim, 'KAYAM-RETZEF-PITZUIM-KITZBA')) || 0;
-                                    kayamRetzefPitzuimZechuyot = cleanVal(getElementText(kaspeyPizoyim, 'KAYAM-RETZEF-ZECHUYOT-PITZUIM')) || 0;
-                                    if(pitzuimPturimMaavidimKodmim>0 || erechPidionPitzuimLeKitzbaMaavidimKodmim>0 
-                                    || tzviratPitzuimMaavidimKodmimBeretzefKitzba>0 || tzviratPitzuimMaavidimKodmimBeretzefZechuyot>0
-                                    || tzviratPitzuim31121999LeKitzba>0 || erechPidionPitzuimMaasikNochechi>0 ||
-                                    erechPidionMarkivPitzuimLemasNochechi>0 || erechPidionPitzuimMaavidimKodmimRetzefZehuyut>0
-                                    || erechPidionPitzuimLeHonMaavidimKodmim>0 || yitratPitzuimLeLoHitchashbenot>0){
-                                    yitrotKaspeyPizoyim.push({
-                                        sugMutzar: sugMutzar,
-                                        misparPolisaOHeshbon: misparPolisaOHeshbon,
-                                        pitzuimPturimMaavidimKodmim: parseFloat(pitzuimPturimMaavidimKodmim),
-                                        erechPidionPitzuimLeKitzbaMaavidimKodmim: parseFloat(erechPidionPitzuimLeKitzbaMaavidimKodmim),
-                                        tzviratPitzuimMaavidimKodmimBeretzefKitzba: parseFloat(tzviratPitzuimMaavidimKodmimBeretzefKitzba),
-                                        tzviratPitzuimMaavidimKodmimBeretzefZechuyot: parseFloat(tzviratPitzuimMaavidimKodmimBeretzefZechuyot),
-                                        tzviratPitzuim31121999LeKitzba: parseFloat(tzviratPitzuim31121999LeKitzba),
-                                        erechPidionPitzuimMaasikNochechi: parseFloat(erechPidionPitzuimMaasikNochechi),
-                                        erechPidionMarkivPitzuimLemasNochechi: parseFloat(erechPidionMarkivPitzuimLemasNochechi),
-                                        erechPidionPitzuimMaavidimKodmimRetzefZehuyut: parseFloat(erechPidionPitzuimMaavidimKodmimRetzefZehuyut),
-                                        erechPidionPitzuimLeHonMaavidimKodmim: parseFloat(erechPidionPitzuimLeHonMaavidimKodmim),
-                                        yitratPitzuimLeLoHitchashbenot: parseFloat(yitratPitzuimLeLoHitchashbenot),
-                                        kayamRetzefPitzuimKitzba: kayamRetzefPitzuimKitzba,
-                                        kayamRetzefPitzuimZechuyot: kayamRetzefPitzuimZechuyot
-                                    });
-                                    }
-                                    
-
-                                }
-                         
-                                let totalChisachon = 0;
-                                const perutYitrotArray = Array.from(perutYitrot);
-                                if (perutYitrotArray) {
-                                
-                                    for (const yitra of perutYitrotArray) {
-                                        const totalChisachonMtzbr = cleanVal(getElementText(yitra, 'TOTAL-CHISACHON-MTZBR')) || 0;
-                                        const totalErkeiPidion = cleanVal(getElementText(yitra, 'TOTAL-ERKEI-PIDION')) || 0;
-                                        totalChisachon = totalChisachon + parseFloat(totalErkeiPidion);
-                                    }
-                                }
-
-                                // ----- דמי ניהול (ריבוי רשומות) -----
-                                let dmeyNihulSet = new Set();
-                                let actualFeeFromDeposit = 0;
-                                let actualFeeFromBalance = 0;
-                                
-                                const perutHotzaot = p.getElementsByTagName('PerutHotzaot')[0];
-                                const mivneDmeiNihul = perutHotzaot ? perutHotzaot.getElementsByTagName('MivneDmeiNihul')[0] : null;
-                                const dmeyElements = mivneDmeiNihul ? mivneDmeiNihul.getElementsByTagName('PerutMivneDmeiNihul') : [];
-                                const dmey = Array.from(dmeyElements);
-                                
-                                for (const d of dmey) {
-                                    const sugHotzaa = cleanVal(getElementText(d, 'SUG-HOTZAA')) || 0;
-                                    const sheurDmeiNihul = cleanVal(getElementText(d, 'SHEUR-DMEI-NIHUL')) || '';
-                                    const dmeiNihulAchidim = cleanVal(getElementText(d, 'DMEI-NIHUL-ACHIDIM'));
-                                
-                                    const kayemetHatava = cleanVal(getElementText(d, 'KAYEMET-HATAVA')) || '';
-                                    const sugHatava = cleanVal(getElementText(d, 'SUG-HATAVA')) || '';
-                                    const achozHatava = cleanVal(getElementText(d, 'ACHOZ-HATAVA')) || '';
-                                    dmeyNihulSet.add(`${sugHotzaa}-${dmeiNihulAchidim}-${sheurDmeiNihul}`);
-                                    
-                                    // אם dmeiNihulAchidim = 1 (באחוזים)
-                                    if (dmeiNihulAchidim === '1' || dmeiNihulAchidim === 1) {
-                                        if (sugHotzaa === '1' || sugHotzaa === 1) {
-                                            // דמי ניהול מצבירה
-                                            actualFeeFromBalance = parseFloat(sheurDmeiNihul) || 0;
-                                        } else if (sugHotzaa === '2' || sugHotzaa === 2) {
-                                            // דמי ניהול מהפקדה
-                                            actualFeeFromDeposit = parseFloat(sheurDmeiNihul) || 0;
-                                        }
-                                    }
-                                }
-
-
-                                const perutMasluleiHashkaaElements = p.getElementsByTagName('PerutMasluleiHashkaa');
-                                const maslulim = Array.from(perutMasluleiHashkaaElements);
-                                
-                                // ריכוז מסלולים תחת מספר החשבון - כל מסלול פעם אחת עם סכום מצטבר
-                                let maslulMap = new Map(); // מפה לקבץ מסלולים לפי קוד
-                                
-                                for (const maslul of maslulim) {
-                                    const kodMaslolHashkaa = cleanVal(getElementText(maslul,'KOD-MASLUL-HASHKAA')) || '';
-                                    pensiaVatikaOHadasha !=='' && pensiaVatikaOHadasha !=='null' ? kodMaslulSet.add(`${kodMaslolHashkaa}-${sugMutzar}-${pensiaVatikaOHadasha}`):
-                                    kodMaslolHashkaa !=='' && kodMaslolHashkaa !=='null' ? kodMaslulSet.add(`${kodMaslolHashkaa}-${sugMutzar}-0`):'';
-                                    const shemMaslulHashkaa = cleanVal(getElementText(maslul,'SHEM-MASLUL-HASHKAA')) || '';
-                                    const schumTzvira = parseFloat(cleanVal(getElementText(maslul,'SCHUM-TZVIRA-BAMASLUL')) || 0);
-                                    if(schumTzvira==0){continue;}
-                                    
-                                    // דמי ניהול - אחידים לכל המסלולים באותו חשבון מ-PerutMivneDmeiNihul
-                                    // רק אם אין שם נתונים, ניקח מהמסלול עצמו
-                                    const sheurDmeyNihulHafkadMivne = actualFeeFromDeposit || 
-                                        parseFloat(cleanVal(getElementText(maslul,'SHEUR-DMEI-NIHUL-HAFKADA-MIVNE')) || 0);
-                                    const sheurDmeyNihulHisachonMivne = actualFeeFromBalance || 
-                                        parseFloat(cleanVal(getElementText(maslul,'SHEUR-DMEI-NIHUL-HISACHON-MIVNE')) || 0);
-                                    
-                                    const tesuaNeto = cleanVal(getElementText(maslul,'TSUA-NETO')) || '';
-                                    const shiurAlotShnatitZpuiaLmslulHashkah = cleanVal(getElementText(maslul,'SHIUR-ALUT-SHNATIT-ZPUIA-LMSLUL-HASHKAH')) || '';
-                                    const kodSugMaslul = cleanVal(getElementText(maslul,'KOD-SUG-MASLUL')) || '';
-                                    
-                                    // אם המסלול כבר קיים במפה, הוסף את הסכום
-                                    if (maslulMap.has(kodMaslolHashkaa)) {
-                                        const existingMaslul = maslulMap.get(kodMaslolHashkaa);
-                                        existingMaslul.schumTzvira += schumTzvira;
-                                        existingMaslul.count += 1; // ספירת מופעים
-                                    } else {
-                                        // מסלול חדש - הוסף למפה
-                                       if(totalChisachon>0){
-                                            maslulMap.set(kodMaslolHashkaa,{
-                                                kodMaslolHashkaa,
-                                                shemMaslulHashkaa,
-                                                schumTzvira,
-                                                sheurDmeyNihulHafkadMivne,
-                                                sheurDmeyNihulHisachonMivne,
-                                                tesuaNeto,
-                                                shiurAlotShnatitZpuiaLmslulHashkah,
-                                                kodSugMaslul,
-                                                pensiaVatikaOHadasha, 
-                                                count: 1
-                                            });
-                                              
-                                        }
-                                    }
-                                }
-                                
-                                // המרת המפה למערך לסיכום
-                                const maslulDetails = Array.from(maslulMap.values());
-                                const totalSchumTzviraBamaslul = maslulDetails.reduce((sum, maslul) => sum + maslul.schumTzvira, 0);
-                             
-                                
-                                const mafyenMaslulim='maslulim-'+misparPolisaOHeshbon;
-                                // בניית אובייקט עם רק מאפיינים שיש להם ערך
-                                const heshbonObj = {
-                                  misparPolisaOHeshbon:misparPolisaOHeshbon,
-                                  statusPolisaOCheshbon:statusPolisaOCheshbon,
-                                  sugMutzar:sugMutzar,
-                                  shemTochnit:shemTochnit,
-                                  totalChisachon:totalChisachon.toLocaleString('he-IL', {maximumFractionDigits: 0})+""+"שח",
-                                  totalChisachonV:parseFloat(totalChisachon),
-                                  mafyenMaslulim:maslulDetails
-                                };
-                                
-                                // הוספת מאפיינים אופציונליים רק אם יש להם ערך
-                                if (ksafimPturim) heshbonObj.ksafimPturim = ksafimPturim;
-                                if (sugPolisa) heshbonObj.sugPolisa = sugPolisa;
-                                if (mekademGilPrishaTzafuy) heshbonObj.mekademGilPrishaTzafuy = mekademGilPrishaTzafuy;
-                                if (taarichHitztarfutMutzar) heshbonObj.taarichHitztarfutMutzar = taarichHitztarfutMutzar;
-                                if (shemMaslulHabituah) heshbonObj.shemMaslulHabituah = shemMaslulHabituah;
-                                if (shemMaasik) heshbonObj.shemMaasik = shemMaasik;
-                                if (yitratKaspeyTagmulimValue && yitratKaspeyTagmulimValue > 0) {
-                                    heshbonObj.yitratKaspeyTagmulimValue = Math.round(yitratKaspeyTagmulimValue);
-                                }
-                                if (yitrotKaspeyPizoyim && Array.isArray(yitrotKaspeyPizoyim) && yitrotKaspeyPizoyim.length > 0) {
-                                    heshbonObj.yitrotKaspeyPizoyim = yitrotKaspeyPizoyim;
-                                }
-                                if (PirteiHafkadaAchrona && Array.isArray(PirteiHafkadaAchrona) && PirteiHafkadaAchrona.length > 0) {
-                                    heshbonObj.PirteiHafkadaAchrona = PirteiHafkadaAchrona;
-                                }
-                                if (pirteiHaasaka && Array.isArray(pirteiHaasaka) && pirteiHaasaka.length > 0) {
-                                    heshbonObj.pirteiHaasaka = pirteiHaasaka;
-                                }
-                                
-                                pirteiHeshbon.push(heshbonObj);
-                               PirtPirteiHafkadaAchrona=[];
-                                pirteiHaasaka=[];
-                               yitrotKaspeyPizoyim=[];
-                               
-                            }
-                           
-                        }
-                          
-                    } catch (err) {
-                        console.error(`❌ Error in file ${file.name}:`, err);
-                    }
-                } // סגירת הלולאה for (const file of uploadedFiles)
-                 DataAll.push(pratimIshim);
-                 DataAll.push(sumSugMutzar);
-                 DataAll.push(pirteiHeshbon.filter(item=>Number(item.totalChisachonV)>0));
-                 
-                 // איסוף נתוני פיצויים מכל החשבונות
-                 let allPitzuimData = [];
-                 pirteiHeshbon.forEach(item => {
-                     if (item.yitrotKaspeyPizoyim && item.yitrotKaspeyPizoyim.length > 0) {
-                         allPitzuimData = allPitzuimData.concat(item.yitrotKaspeyPizoyim);
-                     }
-                 });
-                 DataAll.push(allPitzuimData);
-
-                 const kaspeyTagmulimData=DataAll[2].filter(item=>item.yitratKaspeyTagmulimValue>0);
-                let kaspeyTagmulimSum=0;
-                 kaspeyTagmulimData.forEach(item=>{
-                    if(item.yitratKaspeyTagmulimValue && item.yitratKaspeyTagmulimValue>0){
-                        kaspeyTagmulimSum+=item.yitratKaspeyTagmulimValue;  
-                    } 
-                 });
-                 
-                         
-                const kodMaslulDetails=DataAll[2]
-                let summary = {};
-                kodMaslulDetails.forEach(product => {
-                    product.mafyenMaslulim.forEach(mslul => {
-                        const key = `${product.sugMutzar}__${mslul.shemMaslulHashkaa}`;
-
-                        if (!summary[key]) {
-                        summary[key] = {
-                            sugMutzar:product.sugMutzar,
-                            shemMaslulHashkaa: mslul.shemMaslulHashkaa,
-                            totalSchumTzvira: 0
-                        };
-                        }
-
-                        summary[key].totalSchumTzvira += mslul.schumTzvira || 0;
-                    });
-                                    
-                });
-                const result = Object.values(summary);
-                result.forEach(item => {
-                    item.sugMutzar=sugTochnitOHeshbon[item.sugMutzar];
-                });
-                
-                // הצגת הנתונים על המסך
-                displayDataOnScreen(pratimIshim, sumSugMutzar, result, sheabudIkulHalvaa, DataAll[3]);
-                console.log(DataAll)
-                // הדפסת סיכום הנתונים שנאספו מכל הקבצים
-            
-
+                setProcessingStatus('');
+                displayDataOnScreen(pratimIshim, sumSugMutzar, parsed.pathwaySummary, parsed.statusData, parsed.pitzuimData, report);
             } catch (error) {
-                dataContent.innerHTML = `<div style="color: #ff6b6b; text-align: right; padding: 2rem;">
-                    <i class="fas fa-exclamation-triangle"></i><br>
-                    שגיאה בקריאת הקבצים: ${error.message}
-                </div>`;
+                console.error('שגיאה בעיבוד קובצי המסלקה:', error);
+                showFatalProcessingError('אירעה שגיאה בהצגת הנתונים', `<p>${escapeHtml(error.message)}</p>`);
+            } finally {
+                clearTimeout(watchdog);
+                isProcessingFiles = false;
             }
         });
 
@@ -5169,92 +4659,8 @@
             displayOptimizationRecommendations(pathwaysData);
         }
 
-        function calculatePathwaysAnalysis() {
-            if (!dataMislaka || !dataMislaka.data) {
-                return {
-                    totalPathways: 0,
-                    pathwayTypes: {},
-                    averageReturn: 0,
-                    recommendations: []
-                };
-            }
 
-            let totalPathways = 0;
-            let pathwayTypes = {};
-            let totalReturn = 0;
-            let returnCount = 0;
 
-            for (const fileData of dataMislaka.data) {
-                if (fileData.data && fileData.data.accounts) {
-                    for (const account of fileData.data.accounts) {
-                        if (account.pathways) {
-                            for (const pathway of account.pathways) {
-                                totalPathways++;
-                                const pathwayName = pathway.shemMasulHashkaa || 'לא ידוע';
-                                pathwayTypes[pathwayName] = (pathwayTypes[pathwayName] || 0) + 1;
-                                
-                                if (pathway.tsuaNeto) {
-                                    totalReturn += pathway.tsuaNeto;
-                                    returnCount++;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            const averageReturn = returnCount > 0 ? totalReturn / returnCount : 0;
-
-            return {
-                totalPathways,
-                pathwayTypes,
-                averageReturn,
-                recommendations: generatePathwayRecommendations(pathwayTypes, averageReturn)
-            };
-        }
-
-        function displayPathwaysChart(data) {
-            const ctx = document.getElementById('pathwaysChart');
-            if (!ctx) return;
-
-            const labels = Object.keys(data.pathwayTypes);
-            const values = Object.values(data.pathwayTypes);
-
-            new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        data: values,
-                        backgroundColor: [
-                            '#FF6384',
-                            '#36A2EB',
-                            '#FFCE56',
-                            '#4BC0C0',
-                            '#9966FF',
-                            '#FF9F40'
-                        ]
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom'
-                        }
-                    }
-                }
-            });
-        }
-
-        function displayOptimizationRecommendations(data) {
-            const container = document.getElementById('optimizationRecommendations');
-            if (!container) return;
-
-            container.innerHTML = data.recommendations.map(rec => 
-                `<div class="recommendation-item">${rec}</div>`
-            ).join('');
-        }
 
         function generatePathwayRecommendations(pathwayTypes, averageReturn) {
             const recommendations = [];
@@ -6154,34 +5560,23 @@
             }
         });
        
-        // פונקציה להצגת הנתונים על המסך
-        function displayDataOnScreen(pratimIshim, sumSugMutzar, pathwaySummary, statusData, pitzuimData) {
-            // הצגת הפרטים האישיים
+        // ===== הצגת תוצאות המסלקה =====
+        function destroyMislakaCharts() {
+            if (window.MislakaCharts) MislakaCharts.destroy();
+        }
+
+        function renderPersonalInfo(pratimIshim) {
+            const rows = [
+                ['👤 שם פרטי', pratimIshim.shemPrati],
+                ['👥 שם משפחה', pratimIshim.shemMishpacha],
+                ['🆔 מספר זיהוי', pratimIshim.misparZihuyLakoach],
+                ['🎂 גיל', pratimIshim.gil],
+                ['📱 מספר סלולרי', pratimIshim.misparCellulari],
+                ['📧 כתובת דוא"ל', pratimIshim.eMail],
+            ];
             const personalInfoDiv = document.getElementById('personalInfo');
-            personalInfoDiv.innerHTML = `
-                <div style="margin-bottom: 15px;">
-                    <strong>👤 שם פרטי:</strong> ${pratimIshim.shemPrati || 'לא זמין'}
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <strong>👥 שם משפחה:</strong> ${pratimIshim.shemMishpacha || 'לא זמין'}
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <strong>🆔 מספר זיהוי:</strong> ${pratimIshim.misparZihuyLakoach || 'לא זמין'}
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <strong>🎂 גיל:</strong> ${pratimIshim.gil || 'לא זמין'}
-                </div>
-
-                <div style="margin-bottom: 15px;">
-                    <strong>📱 מספר סלולרי:</strong> ${pratimIshim.misparCellulari || 'לא זמין'}
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <strong>📧 כתובת דו"אל:</strong> ${pratimIshim.eMail || 'לא זמין'}
-                </div>
-            `;
-
-            // הוספת אלמנט שיווקי לקבלת ייעוץ פנסיוני
-            personalInfoDiv.innerHTML += `
+            personalInfoDiv.innerHTML = rows.map(([label, value]) =>
+                `<div style="margin-bottom: 15px;"><strong>${label}:</strong> ${escapeHtml(value || 'לא זמין')}</div>`).join('') + `
                 <div style="margin-top: 35px; padding: 20px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 15px; text-align: center;
                  color: white; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);">
                     <div style="font-size: 2.5rem; margin-bottom: 15px;">💼</div>
@@ -6193,243 +5588,82 @@
                     <button id="consultationFormBtn" onclick="openConsultationForm()">
                         📞 קבל ייעוץ פנסיוני
                     </button>
-                </div>
-            `;
-
-            // יצירת גרף עוגה תלת מימד
-            createPieChart(sumSugMutzar);
-
-            // יצירת טבלה מפורטת
-            createDetailedTable(sumSugMutzar);
-
-            // יצירת טבלת סיכום לפי מסלול ומוצר
-            createPathwaySummaryTable(pathwaySummary);
-
-            // יצירת טבלת פיצויים
-            createPitzuimTable(pitzuimData);
-
-            // יצירת טבלת סטטוס שעבוד, עיקול, הלוואה ותביעה
-             createStatusTable(statusData);
-            
-
-            
-
-            // הצגת התצוגה
-            document.getElementById('dataDisplayContainer').style.display = 'block';
-            
-            // הפעלת כפתור ניתוח מתקדם לאחר טעינת הנתונים
-            const advBtns = document.querySelectorAll('#advancedAnalysisBtnMain2, #advancedAnalysisBtn');
-            advBtns.forEach(btn => {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.style.opacity = '1';
-                    btn.style.cursor = 'pointer';
-                }
-            });
+                </div>`;
         }
 
-        // פונקציה ליצירת גרף עוגה תלת מימד
-        function createPieChart(sumSugMutzar) {
-            const ctx = document.getElementById('pieChart').getContext('2d');
-            
-            // הכנת נתונים לגרף
-            const chartData = [];
-            const chartLabels = [];
-            const colors = [
-                '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF',
-                '#FF9F40', '#FF6384', '#C9CBCF', '#4BC0C0', '#FF6384'
+        /** הודעה על קבצים / מוצרים שדולגו — הנתונים האחרים עדיין מוצגים. */
+        function renderProcessingNotice(report) {
+            const host = document.getElementById('mislakaNotice');
+            if (!host) return;
+            host.innerHTML = '';
+            if (!report) return;
+            const count = report.skippedFiles.length + report.unsupportedProducts.length;
+            if (!count) return;
+            host.innerHTML = `
+                <div class="mislaka-notice" role="alert">
+                    <span class="mislaka-notice__icon" aria-hidden="true">⚠️</span>
+                    <div>
+                        <h3 class="mislaka-notice__title">חלק מהנתונים לא נכללו בסיכום</h3>
+                        <p>עובדו ${report.processedFiles.length} מתוך ${report.totalFiles} קבצים. הפריטים הבאים דולגו ואינם כלולים בסכומים:</p>
+                        ${describeProblems(report)}
+                    </div>
+                    <button type="button" class="mislaka-notice__close" aria-label="סגור הודעה">✕</button>
+                </div>`;
+            host.querySelector('.mislaka-notice__close').addEventListener('click', () => { host.innerHTML = ''; }, { once: true });
+        }
+
+        function renderInsights(sumSugMutzar, pathwaySummary) {
+            if (!window.MislakaCharts) return;
+            // עותק מספרי — createDetailedTable ממיר את sumSugMutzar למחרוזות מעוצבות
+            const numericSums = JSON.parse(JSON.stringify(sumSugMutzar));
+            try {
+                MislakaCharts.render(
+                    { kpiHost: document.getElementById('mislakaKpis'), chartsHost: document.getElementById('mislakaInsights') },
+                    {
+                        sums: numericSums,
+                        names: MislakaParser.PRODUCT_NAMES,
+                        pathwaySummary,
+                        classifyTrack: typeof getMaslulType === 'function' ? getMaslulType : null,
+                        accountsCount: (DataAll[2] || []).length,
+                    });
+            } catch (err) {
+                // גרף שנכשל לא יפיל את שאר התצוגה
+                console.error('שגיאה ביצירת הגרפים:', err);
+                document.getElementById('mislakaInsights').innerHTML =
+                    '<p class="mi-empty">לא ניתן היה להציג את הגרפים. הנתונים המלאים מופיעים בטבלאות שלמטה.</p>';
+            }
+        }
+
+        // פונקציה להצגת הנתונים על המסך
+        function displayDataOnScreen(pratimIshim, sumSugMutzar, pathwaySummary, statusData, pitzuimData, report) {
+            const container = document.getElementById('dataDisplayContainer');
+            // ניקוי תצוגה קודמת (העלאה חוזרת)
+            container.querySelectorAll('.mislaka-dynamic').forEach(node => node.remove());
+
+            renderProcessingNotice(report);
+            renderPersonalInfo(pratimIshim || {});
+            renderInsights(sumSugMutzar, pathwaySummary);   // לפני createDetailedTable (שמשנה את sumSugMutzar)
+
+            const sections = [
+                () => createDetailedTable(sumSugMutzar),
+                () => createPathwaySummaryTable(pathwaySummary),
+                () => createPitzuimTable(pitzuimData),
+                () => createStatusTable(statusData),
             ];
-
-            const shemTochnit = {
-                '1': 'פוליסת ביטוח חיים משולב חיסכון',
-                '2': 'קרן פנסיה',
-                '2_1': 'קרן פנסיה ותיקה',
-                '2_2': 'קרן פנסיה חדשה',
-                '3': 'קופת גמל',
-                '4': 'קרן השתלמות',
-                '5': 'פוליסת חיסכון טהור',
-                '6': 'פוליסת סיכון טהור',
-                '7': 'ביטוח חיים משכנתא',
-                '8': 'פוליסת סיכון טהור קולקטיב',
-                '9': 'קופת גמל להשקעה',
-                '10': 'חיסכון לכל ילד'
-            };
-
-            let colorIndex = 0;
-            for (let key in sumSugMutzar) {
-                // בדיקה אם זה מערך או ערך יחיד
-                let value = 0;
-                if (Array.isArray(sumSugMutzar[key])) {
-                    value = sumSugMutzar[key][0] || 0;
-                } else {
-                    value = sumSugMutzar[key] || 0;
-                }
-                
-                // המרה מפורמט מחרוזת למספר אם נדרש
-                if (typeof value === 'string') {
-                    // הסרת תווים לא מספריים
-                    const numericValue = parseFloat(value.replace(/[^\d.-]/g, ''));
-                    value = isNaN(numericValue) ? 0 : numericValue;
-                }
-                
-               
-                
-                if (value > 0) {
-                    chartLabels.push(shemTochnit[key] || 'לא ידוע');
-                    chartData.push(value);
-                    colorIndex++;
-                }
+            for (const render of sections) {
+                try { render(); } catch (err) { console.error('שגיאה בהצגת טבלה:', err); }
             }
 
-            
+            container.style.display = 'block';
 
-            // בדיקה אם יש נתונים להצגה
-            if (chartData.length === 0) {
-                ctx.fillStyle = '#666';
-                ctx.font = '16px Arial';
-                ctx.textAlign = 'center';
-                ctx.fillText('אין נתונים להצגה', ctx.canvas.width / 2, ctx.canvas.height / 2);
-                return;
-            }
-
-            // יצירת הגרף
-            new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: chartLabels,
-                    datasets: [{
-                        data: chartData,
-                        backgroundColor: colors.slice(0, chartData.length),
-                        borderWidth: 2,
-                        borderColor: '#fff'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false // נסתיר את המקרא הרגיל
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    const value = context.parsed;
-                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = ((value / total) * 100).toFixed(1);
-                                    return `${context.label}: ₪${value.toLocaleString('he-IL', {maximumFractionDigits: 0})} (${percentage}%)`;
-                                }
-                            }
-                        }
-                    },
-                    animation: {
-                        animateRotate: true,
-                        animateScale: true,
-                        duration: 2000
-                    }
-                }
+            // הפעלת כפתור ניתוח מתקדם לאחר טעינת הנתונים
+            document.querySelectorAll('#advancedAnalysisBtnMain2, #advancedAnalysisBtn').forEach(btn => {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.style.cursor = 'pointer';
             });
-
-            // יצירת מקרא מותאם אישית
-            createCustomLegend(chartLabels, chartData, colors);
         }
 
-        // פונקציה ליצירת מקרא מותאם אישית
-        function createCustomLegend(labels, data, colors) {
-            const total = data.reduce((a, b) => a + b, 0);
-            const chartContainer = document.getElementById('pieChart').parentElement;
-            
-            // הוספת הסכום הכולל מתחת למקרא
-            const chartCanvas = document.getElementById('pieChart');
-            const totalDiv = document.createElement('div');
-            
-            if(window.innerWidth > 768){
-                totalDiv.style.cssText = `
-                    position: relative;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 15px;
-                    margin-top: 20px;
-                    text-align: center;
-                    padding: 15px 20px;
-                    background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
-                    border-radius: 12px;
-                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-                `;
-                totalDiv.innerHTML = `
-                    <span style="font-size: 1.1rem; color: #667eea; font-weight: bold;">סכום כולל:</span>
-                    <span style="font-size: 1.5rem; color: #667eea; font-weight: bold;">₪${total.toLocaleString('he-IL', {maximumFractionDigits: 0})}</span>
-                `;
-            }else{
-                totalDiv.style.cssText = `
-                    position: relative;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 10px;
-                    margin-top: 15px;
-                    margin-bottom: 10px;
-                    text-align: center;
-                    padding: 10px;
-                    background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
-                    border-radius: 10px;
-                `;
-                totalDiv.innerHTML = `
-                <span style="font-size: 14px; color: #667eea; font-weight: bold;">סכום כולל:</span>
-                <span style="font-size: 16px; color: #667eea; font-weight: bold;">₪${total.toLocaleString('he-IL')}</span>
-            `;
-            }
-
-            // יצירת אלמנט למקרא
-            const legendDiv = document.createElement('div');
-            legendDiv.style.cssText = `
-                margin-top: 20px;
-                text-align: right;
-                direction: rtl;
-            `;
-
-            // יצירת פריטי המקרא
-            labels.forEach((label, index) => {
-                const percentage = ((data[index] / total) * 100).toFixed(1);
-                const legendItem = document.createElement('div');
-                legendItem.style.cssText = `
-                    display: flex;
-                    align-items: center;
-                    justify-content: flex-end;
-                    margin-bottom: 8px;
-                    padding: 5px 0;
-                `;
-
-                const colorBox = document.createElement('div');
-                colorBox.style.cssText = `
-                    width: 20px;
-                    height: 20px;
-                    background-color: ${colors[index]};
-                    border-radius: 3px;
-                    margin-left: 10px;
-                    border: 2px solid #fff;
-                    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-                `;
-
-                const labelText = document.createElement('span');
-                labelText.style.cssText = `
-                    font-size: 0.9rem;
-                    color: #333;
-                    font-weight: 500;
-                `;
-                labelText.textContent = `${label} (${percentage}%)`;
-
-                legendItem.appendChild(labelText);
-                legendItem.appendChild(colorBox);
-                legendDiv.appendChild(legendItem);
-            });
-
-            chartContainer.appendChild(legendDiv);
-            
-            // הוספת הסכום הכולל מתחת למקרא
-            chartContainer.appendChild(totalDiv);
-        }
 
         // פונקציה ליצירת טבלה מפורטת
         function createDetailedTable(sumSugMutzar) {
@@ -6472,7 +5706,9 @@
                                     
                                     const calculatedValue = Math.pow(1.04, years) * originalTotalValue;
                                     
-                                    sumSugMutzar[key][i] = calculatedValue.toLocaleString('he-IL', {maximumFractionDigits: 0})+" "+'₪'
+                                    sumSugMutzar[key][i] = Number.isFinite(calculatedValue)
+                                        ? calculatedValue.toLocaleString('he-IL', {maximumFractionDigits: 0})+" "+'₪'
+                                        : 'לא ידוע'
                                 }
                                 else {
                                     sumSugMutzar[key][i]='לא רלבנטי'
@@ -6583,7 +5819,9 @@
                                     
                                     const calculatedValue = Math.pow(1.04, years) * originalTotalValue;
                                     
-                                    sumSugMutzar[key][i] = calculatedValue.toLocaleString('he-IL', {maximumFractionDigits: 0})+" "+'₪'
+                                    sumSugMutzar[key][i] = Number.isFinite(calculatedValue)
+                                        ? calculatedValue.toLocaleString('he-IL', {maximumFractionDigits: 0})+" "+'₪'
+                                        : 'לא ידוע'
                                 }
                                 else {
                                     sumSugMutzar[key][i]='לא רלבנטי'
@@ -6896,6 +6134,7 @@
 
             // הוספת הטבלה החדשה לקונטיינר הראשי
             const dataDisplayContainer = document.getElementById('dataDisplayContainer');
+            pathwayTableDiv.classList.add("mislaka-dynamic");
             dataDisplayContainer.appendChild(pathwayTableDiv);
         }
         function closeTableDisplay() {
@@ -7304,6 +6543,7 @@
 
             pitzuimTableDiv.innerHTML = tableHTML;
             const dataDisplayContainer = document.getElementById('dataDisplayContainer');
+            pitzuimTableDiv.classList.add("mislaka-dynamic");
             dataDisplayContainer.appendChild(pitzuimTableDiv);
         }
 
@@ -7362,7 +6602,8 @@
                     </div>
                 `;
                 const dataDisplayContainer = document.getElementById('dataDisplayContainer');
-                dataDisplayContainer.appendChild(statusTableDiv);
+                statusTableDiv.classList.add("mislaka-dynamic");
+            dataDisplayContainer.appendChild(statusTableDiv);
                 return;
             }
 
@@ -7472,6 +6713,7 @@
 
             // הוספת הטבלה החדשה לקונטיינר הראשי
             const dataDisplayContainer = document.getElementById('dataDisplayContainer');
+            statusTableDiv.classList.add("mislaka-dynamic");
             dataDisplayContainer.appendChild(statusTableDiv);
         }
 

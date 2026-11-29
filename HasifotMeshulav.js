@@ -20,13 +20,11 @@ function notfind(x){
     cancelButtonText: "לא, בטל",
     confirmButtonColor: "#3085d6",
     cancelButtonColor: "#d33"
-}).then((result) => {
-    if (result) {
-        Array.from(expo).forEach(exp=>{
-          exp.style.display='flex';
-          submitForm(x);doTheCircle(x);
-        })
-    } 
+}).then(() => {
+    // הצגה מחדש של העיגולים וחיפוש אחד חוזר עם הערך שאופס
+    Array.from(expo).forEach(exp => { exp.style.display = 'flex'; });
+    submitForm(x);
+    if (x.id !== 'product') doTheCircle(x);
 });
     
    /* let ahuzStart='';
@@ -62,7 +60,17 @@ function notfind(x){
    //   count++;
  // } while (count < 5);
 }
-async function fetchdataJasonh(x) {
+// מטמון: כל קובץ JSON נטען פעם אחת בלבד (במקום בכל שינוי בחירה)
+const jsonCache = new Map();
+function fetchdataJasonh(x) {
+  if (!jsonCache.has(x)) {
+    const p = fetchdataJasonhUncached(x);
+    p.catch(() => jsonCache.delete(x)); // בכישלון — לאפשר ניסיון חוזר
+    jsonCache.set(x, p);
+  }
+  return jsonCache.get(x);
+}
+async function fetchdataJasonhUncached(x) {
   
   try {
       const response = await fetch(x); 
@@ -84,6 +92,15 @@ async function fetchdataJasonh(x) {
   }
 }
  async function submitForm(x) {
+  try {
+    await submitFormUnsafe(x);
+  } catch (error) {
+    console.error('שגיאה בטעינת הנתונים:', error);
+    Array.from(document.getElementsByClassName('circular-progress')).forEach(exp => { exp.style.display = 'flex'; });
+    Swal.fire({ icon: 'error', title: 'לא ניתן לטעון את נתוני המסלולים', text: 'בדוק את החיבור לאינטרנט ונסה שוב.', confirmButtonText: 'אישור' });
+  }
+}
+ async function submitFormUnsafe(x) {
 const xid=x.id;
   const table = document.getElementById('tblHasifot');
   table.innerHTML='';
@@ -102,6 +119,7 @@ const xid=x.id;
         var data=await fetchdataJasonh('dataJasonB.json');
       }
 
+if (!data) return; // לא נבחר מוצר
 let stocksValue = document.getElementById("stocks").value;
 let currencyValue = document.getElementById("currency").value;
 let abroadValue = document.getElementById("abroad").value;

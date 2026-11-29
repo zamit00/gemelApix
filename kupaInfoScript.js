@@ -189,7 +189,10 @@ function renderReturnCharts(item) {
     let miztaberet = 1;
 
     for (let r = 1; r <= 12; r++) {
-        const parts = item[`tesua${r}`].split('=');
+        // לחלק מהמסלולים יש פחות מ-12 חודשי תשואה (מסלול חדש)
+        if (!item[`tesua${r}`]) continue;
+        const parts = String(item[`tesua${r}`]).split('=');
+        if (!parts[1]) continue;
         const monthly = Number(parts[0]);
         miztaberet *= 1 + monthly / 100;
 

@@ -143,12 +143,15 @@ const clientAnalysisData = {
     detailedData: null
 };
 
-// פונקציות לשמירה ושליפה מ-localStorage
+// שמירה ושליפה מ-sessionStorage: הנתונים כוללים פרטים אישיים מקובצי המסלקה,
+// ולכן נשמרים רק לטאב הנוכחי ונמחקים עם סגירתו (בהתאם להבטחת הפרטיות באתר).
+// מחיקת עותקים ישנים שנשמרו בעבר ב-localStorage:
+try { localStorage.removeItem("clientAnalysisData"); } catch (e) { /* storage blocked */ }
 const AnalysisStorage = {
     save: function() {
         try {
             clientAnalysisData.lastUpdated = new Date().toISOString();
-            localStorage.setItem('clientAnalysisData', JSON.stringify(clientAnalysisData));
+            sessionStorage.setItem('clientAnalysisData', JSON.stringify(clientAnalysisData));
             return true;
         } catch (error) {
             console.error('❌ שגיאה בשמירת נתונים:', error);
@@ -158,7 +161,7 @@ const AnalysisStorage = {
     
     load: function() {
         try {
-            const saved = localStorage.getItem('clientAnalysisData');
+            const saved = sessionStorage.getItem('clientAnalysisData');
             if (saved) {
                 const data = JSON.parse(saved);
                 Object.assign(clientAnalysisData, data);
@@ -172,7 +175,7 @@ const AnalysisStorage = {
     },
     
     clear: function() {
-        localStorage.removeItem('clientAnalysisData');
+        sessionStorage.removeItem('clientAnalysisData');
         // Reset to default values
         Object.keys(clientAnalysisData).forEach(key => {
             if (typeof clientAnalysisData[key] === 'object') {
