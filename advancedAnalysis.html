@@ -3195,8 +3195,13 @@
                     if(getMaslul.length===0){
                         getMaslul=datanetunimKlaliXB.filter(item=>item.mh===kodMaslul.toString());
                     }
-                    
-                    
+                    // מסלול שאינו בנתונים הציבוריים (מסלול סגור, ניהול אישי/IRA וכד') — מדלגים עליו
+                    // במקום להפיל את כל ניתוח התשואות
+                    if(getMaslul.length===0){
+                        console.warn('מסלול לא נמצא בנתוני ההשוואה, דולג:', kodMaslul);
+                        continue;
+                    }
+
                      // חיפוש התשואות של המסלול בנתונים הגלובליים
                     let clientReturnYTD = 0, clientReturn = 0, clientReturn3Y = 0, clientReturn5Y = 0;
                     clientReturnYTD=parseFloat(getMaslul[0].tesuaMitchilatshana);
